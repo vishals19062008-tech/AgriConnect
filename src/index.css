@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #2E3A2F;
+  --color-sage: #6B7F5B;
+  --color-surface: #D9C9B2;
+  --color-rule: #BFA98D;
+  --color-terracotta: #C96F4F;
+  --color-canvas: #F8F6EE;
+
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: #F8F6EE;
+    color: #2E3A2F;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: #F8F6EE;
+    color: #2E3A2F;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #C96F4F;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: #2E3A2F;
+    color: #F8F6EE;
+  }
+}
+
+/* Tabular figures for market price tables, quantities, and order IDs */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary accent CTA: strictly >= 18px semibold for WCAG AA contrast on #C96F4F */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  padding: 0.75rem 1.375rem;
+  border-radius: 2px;
+  border: 1px solid #C96F4F;
+  background-color: #C96F4F;
+  color: #F8F6EE;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: #2E3A2F;
+  border-color: #2E3A2F;
+  color: #F8F6EE;
+}
+
+.btn-accent:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Secondary action: high contrast #2E3A2F on #F8F6EE / #D9C9B2 with #6B7F5B border */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border-radius: 2px;
+  border: 1px solid #6B7F5B;
+  background-color: #F8F6EE;
+  color: #2E3A2F;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #D9C9B2;
+  border-color: #2E3A2F;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-forest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border-radius: 2px;
+  border: 1px solid #2E3A2F;
+  background-color: #2E3A2F;
+  color: #F8F6EE;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-forest:hover:not(:disabled) {
+  background-color: #6B7F5B;
+  border-color: #6B7F5B;
+}
+
+.btn-forest:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Form controls */
+.input-field {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 2px;
+  border: 1px solid #BFA98D;
+  background-color: #F8F6EE;
+  padding: 0.625rem 0.875rem;
+  color: #2E3A2F;
+  font-size: 0.9375rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.input-field::placeholder {
+  color: rgb(46 58 47 / 0.78);
+}
+
+.input-field:focus {
+  border-color: #2E3A2F;
+  background-color: #F8F6EE;
+  outline: 2px solid #C96F4F;
+  outline-offset: 1px;
+}
+
+.input-surface {
+  background-color: #D9C9B2;
+  border-color: #BFA98D;
+}
+
+/* Subtle once-on-scroll reveal (240ms, 10px) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 240ms ease-out, transform 240ms ease-out;
+}
+
+.reveal-item[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Skeleton pulse without loud shimmer gradients */
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.skeleton-block {
+  background-color: #D9C9B2;
+  border-radius: 2px;
+  animation: subtle-pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
